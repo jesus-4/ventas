@@ -38,7 +38,8 @@ export class SaleFormPage {
   });
 
   get items() { return this.form.get('items') as FormArray; }
-total = signal(0);
+  total = signal(0);
+
   constructor() {
   this.productsSvc.getAll().subscribe(ps => this.products.set(ps));
   const id = this.route.snapshot.paramMap.get('id');
@@ -66,6 +67,7 @@ total = signal(0);
       return acc + subtotal;
     }, 0);
     this.total.set(sum);
+    console.log(`Total recalculated: ${this.total}`);
   });
 }
 

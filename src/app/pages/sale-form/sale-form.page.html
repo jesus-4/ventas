@@ -48,7 +48,10 @@
         <ion-button (click)="addItem()" (keydown.enter)="addItem()" (keydown.space)="addItem()"><ion-icon name="add-circle"></ion-icon> Agregar ítem</ion-button>
       </div>
 
-      <!-- TODO Agregar Total -->
+      <ion-item lines="full" class="ion-margin-top">
+        <ion-label><strong>Total:</strong></ion-label>
+        <ion-input [value]="total()" readonly></ion-input>
+      </ion-item>
 
       <div class="ion-padding">
         <ion-button type="submit" [disabled]="form.invalid || items.length===0" expand="block">Guardar Venta</ion-button>
